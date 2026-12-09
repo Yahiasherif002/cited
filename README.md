@@ -1,5 +1,7 @@
 # cited
 
+[![CI](https://github.com/Yahiasherif002/cited/actions/workflows/ci.yml/badge.svg)](https://github.com/Yahiasherif002/cited/actions/workflows/ci.yml)
+
 A document question-answering backend where every workspace sees only its own data, every answer cites the passages it used, and the assistant cannot change anything without a person confirming it.
 
 Java 21, Quarkus 3, LangChain4j, PostgreSQL 15 with pgvector. Retrieval quality is measured on a public benchmark in CI.
@@ -26,7 +28,7 @@ BEIR SciFact: 5,183 documents (20,907 chunks), 300 test queries, cutoff 10.
 | Vector (all-MiniLM-L6-v2, quantized) | 0.6622 | 0.7953 | 0.6254 | 9 ms |
 | Hybrid (RRF, k = 60) | 0.7081 | 0.8488 | 0.6728 | 160 ms |
 
-Times include embedding the query. Measured on a laptop (Intel Core i5-13450HX) with PostgreSQL in Docker. The table shows the lowest of four index builds. Across them vector nDCG@10 ranged from 0.662 to 0.670 and hybrid from 0.708 to 0.712, because the corpus is inserted in parallel and the HNSW graph depends on insertion order. Text search is deterministic. The CI check allows 0.01 below the recorded floor for that reason. Reproduce with `./mvnw test -Pbenchmark`; the report is written to `target/benchmark.md`.
+Times include embedding the query. Measured on a laptop (Intel Core i5-13450HX) with PostgreSQL in Docker. The table shows the lowest of four local index builds. Across five builds, including the first CI run, vector nDCG@10 ranged from 0.662 to 0.670 and hybrid from 0.705 to 0.712, because the corpus is inserted in parallel and the HNSW graph depends on insertion order. Text search is deterministic. The CI check allows 0.01 below the recorded floor for that reason. Reproduce with `./mvnw test -Pbenchmark`; the report is written to `target/benchmark.md`.
 
 What measuring changed:
 
